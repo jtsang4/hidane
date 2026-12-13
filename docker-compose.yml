@@ -46,8 +46,8 @@ services:
       HIDANE_ATTRIBUTION_THRESHOLD: ${HIDANE_ATTRIBUTION_THRESHOLD:-0.6}
     volumes:
       - hidane-data:/data
-    ports:
-      - "2718:2718"
+    expose:
+      - "2718"
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2718/health || exit 1"]
       interval: 30s
